@@ -2,9 +2,11 @@ using System;
 using UnityEngine;
 
 public class Seedling : MonoBehaviour, IHasHealth
-{
+{   
+    public event EventHandler OnParticleToggle;
     public event EventHandler<OnWaterReducedEventArgs> OnWaterReduced;
     public event EventHandler<IHasHealth.OnHealthReducedEventArgs> OnHealthReduced;
+
     public class OnWaterReducedEventArgs : EventArgs
     {
         public float waterNormalized;
@@ -38,6 +40,7 @@ public class Seedling : MonoBehaviour, IHasHealth
     private void FillWater()
     {
         waterLevel = waterLevelMax;
+        OnParticleToggle?.Invoke(this, EventArgs.Empty);
     }
 
     public void TakeDamage(float damageAmount) {
