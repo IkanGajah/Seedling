@@ -9,9 +9,12 @@ public class SettingsUI : MonoBehaviour
     private void Start()
     {
         Hide();
-        
     }
-   
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape)) Hide();
+    }
+
     public void Show()
     {
         settings.gameObject.SetActive(true);
