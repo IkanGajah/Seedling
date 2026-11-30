@@ -8,7 +8,6 @@ public class WebGLVideoPlayer : MonoBehaviour
     [SerializeField] private string videoFileName = "Tes2.mp4";
     [SerializeField] private SceneChange sceneChange;
     [SerializeField] private SceneAsset sceneAsset;
-    
 
     private void OnEnable()
     {
