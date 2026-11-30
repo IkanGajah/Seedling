@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     public event EventHandler OnSpecialEnemySpawned;
     public event EventHandler OnStateChanged;
     [SerializeField] public GamePauseUI gamePauseUI;
+    [SerializeField] public Seedling seedling;
 
     private enum State
     {
@@ -32,6 +33,13 @@ public class GameManager : MonoBehaviour
     {
         gamePauseUI.OnGamePaused += GamePauseUI_OnGamePaused;
         gamePauseUI.OnGameUnpaused += GamePauseUI_OnGameUnpaused;
+        seedling.OnSeedlingDead += Seedling_OnSeedlingDead;
+
+    }
+
+    private void Seedling_OnSeedlingDead(object sender, EventArgs e)
+    {
+        state = State.GameOver;
     }
 
     private void GamePauseUI_OnGameUnpaused(object sender, EventArgs e)
@@ -59,6 +67,7 @@ public class GameManager : MonoBehaviour
                 OnStateChanged?.Invoke(this, EventArgs.Empty);
                 break;
             case State.GameOver:
+                Time.timeScale = 0f;
                 OnStateChanged?.Invoke(this, EventArgs.Empty);
                 break;
             
@@ -78,12 +87,13 @@ public class GameManager : MonoBehaviour
     {
         isGamePaused = !isGamePaused;
         if (isGamePaused)
-        {
             Time.timeScale = 0f;
-        }
         else
-        {
             Time.timeScale = 1f;
-        }
+    }
+
+    public bool IsGameOver()
+    {
+        return state == State.GameOver;
     }
 }
