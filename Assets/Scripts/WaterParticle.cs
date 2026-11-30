@@ -14,13 +14,6 @@ public class WaterParticle : MonoBehaviour
 
     private void Seedling_OnParticleToggle(object sender, System.EventArgs e)
     {
-        StartCoroutine(ToggleParticle());
-    }
-
-    public IEnumerator ToggleParticle()
-    {
         targetParticle.Play();
-        yield return new WaitForSeconds(1f);
-        targetParticle.Stop();
     }
  }
