@@ -8,6 +8,9 @@ public class GameManager : MonoBehaviour
 
     public event EventHandler OnSpecialEnemySpawned;
     public event EventHandler OnStateChanged;
+    public event EventHandler OnTimerChanged;
+
+
     [SerializeField] public GamePauseUI gamePauseUI;
     [SerializeField] public Seedling seedling;
 
@@ -21,6 +24,7 @@ public class GameManager : MonoBehaviour
     private State state;
     private float waitingToStartTimer = 2f;
     private float gamePlayingTimer = 100f;
+    private float gamePlayingTimerMax = 100f;
     private bool isGamePaused = false;
     private bool isWin = false;
     private bool isLose = false;
@@ -86,6 +90,8 @@ public class GameManager : MonoBehaviour
                     isSpecialEnemySpawned = true;
                 }
                 
+
+
                 break;
 
             case State.GameOver:
@@ -98,6 +104,11 @@ public class GameManager : MonoBehaviour
     public bool IsGamePlaying()
     {
         return state == State.GamePlaying;
+    }
+
+    public float CurrentTimer()
+    {
+        return (float)gamePlayingTimer / gamePlayingTimerMax;
     }
 
     public void ToggleGamePause()
