@@ -2157,7 +2157,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -2
   m_TargetDisplay: 0
 --- !u!224 &697740586
 RectTransform:
@@ -11054,6 +11054,10 @@ PrefabInstance:
     - target: {fileID: 4832289557486265036, guid: dc49dfa80d83917468abf19d15ffdede, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6501803429171864519, guid: dc49dfa80d83917468abf19d15ffdede, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
