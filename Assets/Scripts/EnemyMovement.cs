@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour {
@@ -28,12 +29,14 @@ public class EnemyMovement : MonoBehaviour {
     }
 
     private void MoveToTarget() {
-        float distance = Vector3.Distance(transform.position, targetTransform.position);
-
+        Vector3 treePos = targetTransform.position;
+        treePos.y = (float)(treePos.y - 2);
+        float distance = Vector3.Distance(transform.position, treePos);
+       
         if (distance > stopDistance) {
             transform.position = Vector3.MoveTowards(
                 transform.position,
-                targetTransform.position,
+                treePos,
                 moveSpeed * Time.deltaTime
             );
 
@@ -44,7 +47,6 @@ public class EnemyMovement : MonoBehaviour {
             //    transform.localScale = new Vector3(scaleX, 1, 1);
             //}
         } else {
-            // Sampai di lokasi pohon, ganti status ke mode menyerang
             isAttacking = true;
         }
     }

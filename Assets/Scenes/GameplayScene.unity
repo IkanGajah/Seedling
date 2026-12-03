@@ -288,6 +288,8 @@ MonoBehaviour:
   - {fileID: 1934615396}
   - {fileID: 306776071}
   - {fileID: 203287282}
+  - {fileID: 1548268526}
+  - {fileID: 396504182}
   minRadius: 8
   maxRadius: 10
 --- !u!4 &81621893
