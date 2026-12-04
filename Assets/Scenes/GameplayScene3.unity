@@ -2156,7 +2156,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -2
   m_TargetDisplay: 0
 --- !u!224 &697740586
 RectTransform:
@@ -5307,7 +5307,7 @@ Transform:
   m_GameObject: {fileID: 1908497971}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.41, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11027,7 +11027,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4832289557486265036, guid: dc49dfa80d83917468abf19d15ffdede, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.63
       objectReference: {fileID: 0}
     - target: {fileID: 4832289557486265036, guid: dc49dfa80d83917468abf19d15ffdede, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11065,6 +11065,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -5178633116839638154, guid: 26158acd2bf18fe4a98bf7a334845fd9, type: 3}
+    - target: {fileID: 6501803429171864519, guid: dc49dfa80d83917468abf19d15ffdede, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
