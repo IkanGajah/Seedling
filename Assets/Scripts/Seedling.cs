@@ -2,11 +2,13 @@ using System;
 using UnityEngine;
 
 public class Seedling : MonoBehaviour, IHasHealth
-{   
+{
+    [SerializeField] private Animator animator;
     public event EventHandler OnParticleToggle;
     public event EventHandler OnSeedlingDead;
     public event EventHandler<OnWaterReducedEventArgs> OnWaterReduced;
     public event EventHandler<IHasHealth.OnHealthReducedEventArgs> OnHealthReduced;
+    private const string flashRedAnim = "FlashRed";
 
     public class OnWaterReducedEventArgs : EventArgs
     {
@@ -52,6 +54,7 @@ public class Seedling : MonoBehaviour, IHasHealth
         OnHealthReduced?.Invoke(this, new IHasHealth.OnHealthReducedEventArgs {
             healthNormalized = (float)currentHealth / healthMax
         });
+        animator.SetTrigger(flashRedAnim);
         // Supaya darah tidak tembus angka minus
         if (currentHealth <= 0f) {
             currentHealth = 0f;

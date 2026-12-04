@@ -10,8 +10,8 @@ public class GameManager : MonoBehaviour
     public event EventHandler OnTimerChanged;
 
 
-    [SerializeField] private GamePauseUI gamePauseUI;
-    [SerializeField] private Seedling seedling;
+    [SerializeField] public GamePauseUI gamePauseUI;
+    [SerializeField] public Seedling seedling;
 
     private enum State
     {
@@ -89,6 +89,8 @@ public class GameManager : MonoBehaviour
                     isFinalWave = true;
                 }
                 
+
+
                 break;
 
             case State.GameOver:
@@ -101,6 +103,11 @@ public class GameManager : MonoBehaviour
     public bool IsGamePlaying()
     {
         return state == State.GamePlaying;
+    }
+
+    public float CurrentTimer()
+    {
+        return (float)gamePlayingTimer / gamePlayingTimerMax;
     }
 
     public void ToggleGamePause()
