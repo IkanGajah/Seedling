@@ -54,6 +54,10 @@ public class Seedling : MonoBehaviour, IHasHealth
     }
 
     public void TakeDamage(float damageAmount) {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayMemukul();
+        }
         currentHealth -= damageAmount;
 
         OnHealthReduced?.Invoke(this, new IHasHealth.OnHealthReducedEventArgs {

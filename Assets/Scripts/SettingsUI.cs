@@ -12,7 +12,14 @@ public class SettingsUI : MonoBehaviour
     }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape)) Hide();
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayKlik();
+            }
+            Hide();
+        }
     }
 
     public void Show()

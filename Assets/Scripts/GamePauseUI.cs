@@ -22,6 +22,10 @@ public class GamePauseUI : MonoBehaviour
                 Hide();
             else
                 Show();
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayMenyiram();
+            }
         }
 
         if (GameManager.Instance.IsGameOver()) return;

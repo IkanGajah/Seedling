@@ -7,7 +7,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private Transform treeTarget; 
     [SerializeField] private Transform[] spawnPoints;
 
-    private float spawnInterval = 2f;
+    [SerializeField]private float spawnInterval = 2f;
 
     private void Start() {
         StartCoroutine(SpawnRoutine());
@@ -16,7 +16,7 @@ public class EnemySpawner : MonoBehaviour
     private IEnumerator SpawnRoutine() {
         while (true) {
             if (GameManager.Instance.IsFinalWave()) 
-                yield return new WaitForSeconds(spawnInterval - 0.5f);
+                yield return new WaitForSeconds(spawnInterval / 2);
             else
                 yield return new WaitForSeconds(spawnInterval);
             SpawnEnemy();

@@ -24,11 +24,6 @@ public class EnemyHealth : MonoBehaviour, IHasHealth {
 
     public void TakeDamage(float amount)
     {
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlayMemukul();
-        }
-
         currentHealth -= amount;
         OnHealthReduced?.Invoke(this, new IHasHealth.OnHealthReducedEventArgs
         {

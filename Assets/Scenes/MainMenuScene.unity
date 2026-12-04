@@ -214,6 +214,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1529883298}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: PlayKlik
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &78422008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -625,6 +637,18 @@ MonoBehaviour:
       - m_Target: {fileID: 781680750}
         m_TargetAssemblyTypeName: SettingsUI, Assembly-CSharp
         m_MethodName: Hide
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1529883298}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: PlayKlik
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1902,7 +1926,6 @@ CanvasRenderer:
   m_GameObject: {fileID: 1485095818}
   m_CullTransparentMesh: 1
 --- !u!1 &1529883294
---- !u!1 &1593913335
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1916,10 +1939,6 @@ GameObject:
   - component: {fileID: 1529883298}
   m_Layer: 0
   m_Name: AudioManager
-  - component: {fileID: 1593913337}
-  - component: {fileID: 1593913336}
-  m_Layer: 0
-  m_Name: AboutToggle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2024,8 +2043,6 @@ AudioSource:
     m_RotationOrder: 4
 --- !u!82 &1529883296
 AudioSource:
---- !u!114 &1593913336
-MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2122,14 +2139,6 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
 --- !u!4 &1529883297
-  m_GameObject: {fileID: 1593913335}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bba1080cc5c66dc468079e8453e0e023, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  about: {fileID: 1955968789}
---- !u!4 &1593913337
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2139,10 +2148,6 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.8267765, y: 1.0326204, z: -0.018604822}
-  m_GameObject: {fileID: 1593913335}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2166,6 +2171,51 @@ MonoBehaviour:
   sfxKlikTombol: {fileID: 8300000, guid: 6b9a67bb9105f7c4e8bda99c8e7f7f5e, type: 3}
   sfxMenyiram: {fileID: 8300000, guid: 6a79af4631f97ad4397eb26f1380b0dd, type: 3}
   sfxMemukulSerangga: {fileID: 8300000, guid: 49727ea94537f524f87ce360eab07641, type: 3}
+--- !u!1 &1593913335
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1593913337}
+  - component: {fileID: 1593913336}
+  m_Layer: 0
+  m_Name: AboutToggle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1593913336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593913335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bba1080cc5c66dc468079e8453e0e023, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  about: {fileID: 1955968789}
+--- !u!4 &1593913337
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593913335}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1732903257
 GameObject:
   m_ObjectHideFlags: 0
@@ -3032,6 +3082,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1529883298}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: PlayKlik
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2120323116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3217,5 +3279,5 @@ SceneRoots:
   - {fileID: 2024675609}
   - {fileID: 1118040362}
   - {fileID: 781680751}
-  - {fileID: 1529883297}
   - {fileID: 1593913337}
+  - {fileID: 1529883297}
