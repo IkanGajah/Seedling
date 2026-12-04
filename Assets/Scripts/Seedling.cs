@@ -33,6 +33,11 @@ public class Seedling : MonoBehaviour, IHasHealth
     public void Sprinkle()
     {
         FillWater();
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayMenyiram();
+        }
     }
 
     private void FillWater()

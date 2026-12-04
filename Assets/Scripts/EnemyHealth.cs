@@ -22,12 +22,20 @@ public class EnemyHealth : MonoBehaviour, IHasHealth {
         TakeDamage(damageOnClick);
     }
 
-    public void TakeDamage(float amount) {
+    public void TakeDamage(float amount)
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayMemukul();
+        }
+
         currentHealth -= amount;
-        OnHealthReduced?.Invoke(this, new IHasHealth.OnHealthReducedEventArgs {
+        OnHealthReduced?.Invoke(this, new IHasHealth.OnHealthReducedEventArgs
+        {
             healthNormalized = (float)currentHealth / healthMax
         });
-        if (currentHealth <= 0) {
+        if (currentHealth <= 0)
+        {
             Die();
         }
     }
