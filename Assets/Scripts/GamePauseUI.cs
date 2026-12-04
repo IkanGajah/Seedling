@@ -6,7 +6,7 @@ public class GamePauseUI : MonoBehaviour
     public event EventHandler OnGamePaused;
     public event EventHandler OnGameUnpaused;
     [SerializeField] private Transform pauseMenu;
-    public bool isShowed = false;
+    private bool isShowed = false;
 
     private void Start()
     {

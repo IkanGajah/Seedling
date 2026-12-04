@@ -280,6 +280,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefab: {fileID: 7662496865336009943, guid: d90c1e1cc25b153479a1f7d3fe374d9e, type: 3}
+  enemyPrefab:
+  - {fileID: 7662496865336009943, guid: d90c1e1cc25b153479a1f7d3fe374d9e, type: 3}
+  - {fileID: 3872671099250259599, guid: a7d4b36ea06661740830a080773fa2fe, type: 3}
+  - {fileID: 838425994238144012, guid: bb4130a7015969b4fa922f478585e523, type: 3}
   treeTarget: {fileID: 1908497973}
   spawnInterval: 2
   spawnType: 0
@@ -292,6 +296,8 @@ MonoBehaviour:
   - {fileID: 396504182}
   minRadius: 8
   maxRadius: 10
+  - {fileID: 1548268526}
+  - {fileID: 396504182}
 --- !u!4 &81621893
 Transform:
   m_ObjectHideFlags: 0
@@ -1460,6 +1466,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -9.69, y: -0.26, z: 0}
+  m_LocalPosition: {x: -9.69, y: -2.09, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4127,6 +4134,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 9.34, y: -0.03, z: 0}
+  m_LocalPosition: {x: 9.34, y: -2.09, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
