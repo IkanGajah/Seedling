@@ -19,7 +19,7 @@ public class EnemyHealth : MonoBehaviour, IHasHealth {
 
     // Dipanggil otomatis oleh Unity saat objek BER-COLLIDER diklik oleh mouse/tap
     private void OnMouseDown() {
-        TakeDamage(damageOnClick);
+        if(Time.timeScale != 0) TakeDamage(damageOnClick);
     }
 
     public void TakeDamage(float amount)

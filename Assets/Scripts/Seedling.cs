@@ -3,8 +3,13 @@ using UnityEngine;
 
 public class Seedling : MonoBehaviour, IHasHealth
 {
+    [SerializeField] private Animator animator;
+    public event EventHandler OnParticleToggle;
+    public event EventHandler OnSeedlingDead;
     public event EventHandler<OnWaterReducedEventArgs> OnWaterReduced;
     public event EventHandler<IHasHealth.OnHealthReducedEventArgs> OnHealthReduced;
+    private const string flashRedAnim = "FlashRed";
+
     public class OnWaterReducedEventArgs : EventArgs
     {
         public float waterNormalized;
@@ -27,7 +32,9 @@ public class Seedling : MonoBehaviour, IHasHealth
         {
             waterNormalized = (float)waterLevel / waterLevelMax
         });
-        //if(waterLevel < 0f) { }
+        if(waterLevel <= 0f) {
+            OnSeedlingDead?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     public void Sprinkle()
@@ -43,6 +50,7 @@ public class Seedling : MonoBehaviour, IHasHealth
     private void FillWater()
     {
         waterLevel = waterLevelMax;
+        OnParticleToggle?.Invoke(this, EventArgs.Empty);
     }
 
     public void TakeDamage(float damageAmount) {
@@ -51,11 +59,12 @@ public class Seedling : MonoBehaviour, IHasHealth
         OnHealthReduced?.Invoke(this, new IHasHealth.OnHealthReducedEventArgs {
             healthNormalized = (float)currentHealth / healthMax
         });
+        animator.SetTrigger(flashRedAnim);
         // Supaya darah tidak tembus angka minus
         if (currentHealth <= 0f) {
             currentHealth = 0f;
             Debug.Log("Seedling mati!");
-            // Nanti di sini bisa trigger event OnDead atau lapor ke GameManager
+            OnSeedlingDead?.Invoke(this, EventArgs.Empty);
         }
 
         Debug.Log("Sisa darah Seedling: " + currentHealth);
