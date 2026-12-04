@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class GameOverUI : MonoBehaviour
 {
-    [SerializeField] public TextMeshProUGUI titleText;
-    [SerializeField] public GameObject nextButton;
+    [SerializeField] private TextMeshProUGUI titleText;
+    [SerializeField] private GameObject nextButton;
     private void Start()
     {
         GameManager.Instance.OnStateChanged += Instance_OnStateChanged;

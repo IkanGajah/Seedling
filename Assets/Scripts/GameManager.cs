@@ -6,10 +6,12 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    public event EventHandler OnSpecialEnemySpawned;
     public event EventHandler OnStateChanged;
-    [SerializeField] public GamePauseUI gamePauseUI;
-    [SerializeField] public Seedling seedling;
+    public event EventHandler OnTimerChanged;
+
+
+    [SerializeField] private GamePauseUI gamePauseUI;
+    [SerializeField] private Seedling seedling;
 
     private enum State
     {
@@ -20,12 +22,13 @@ public class GameManager : MonoBehaviour
 
     private State state;
     private float waitingToStartTimer = 2f;
-    private float gamePlayingTimer = 100f;
+    private float gamePlayingTimer = 80f;
+    private float gamePlayingTimerMax = 80f;
     private bool isGamePaused = false;
     private bool isWin = false;
     private bool isLose = false;
     private bool isSecondRound = false;
-    private bool isSpecialEnemySpawned = false;
+    private bool isFinalWave = false;
 
     private void Awake()
     {
@@ -80,10 +83,10 @@ public class GameManager : MonoBehaviour
                     SetState(State.GameOver);
                 }
 
-                if (gamePlayingTimer <= 50f && isSecondRound)
+                if (gamePlayingTimer <= 30f)
                 {
-                    OnSpecialEnemySpawned?.Invoke(this, EventArgs.Empty);
-                    isSpecialEnemySpawned = true;
+                    Debug.Log("FINAL WAVE");
+                    isFinalWave = true;
                 }
                 
                 break;
@@ -122,5 +125,10 @@ public class GameManager : MonoBehaviour
     public bool IsGameLose()
     {
         return isLose;
+    }
+    
+    public bool IsFinalWave()
+    {
+        return isFinalWave;
     }
 }
