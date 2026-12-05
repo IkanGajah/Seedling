@@ -72,6 +72,10 @@ PrefabInstance:
       propertyPath: moveSpeed
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6190847137847348189, guid: d90c1e1cc25b153479a1f7d3fe374d9e, type: 3}
+      propertyPath: stopDistance
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7662496865336009943, guid: d90c1e1cc25b153479a1f7d3fe374d9e, type: 3}
       propertyPath: m_Name
       value: EnemyHuman

@@ -16,11 +16,19 @@ public class GameOverUI : MonoBehaviour
     {
         if (GameManager.Instance.IsGameOver() && GameManager.Instance.IsGameLose())
         {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayKalah();
+            }
             titleText.text = "YOU LOSE!";
             Show();
         }
         else if (GameManager.Instance.IsGameOver() && GameManager.Instance.IsGameWin())
         {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayMenang();
+            }
             nextButton.gameObject.SetActive(true);
             titleText.text = "YOU WIN!";
             Show();

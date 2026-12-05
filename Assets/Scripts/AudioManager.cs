@@ -14,6 +14,8 @@ public class AudioManager : MonoBehaviour
 
     [SerializeField] private AudioClip bgmSceneIni;
 
+    [SerializeField] private AudioClip sfxMenang;
+    [SerializeField] private AudioClip sfxKalah;
     [SerializeField] private AudioClip sfxKlikTombol;
     [SerializeField] private AudioClip sfxMenyiram;
     [SerializeField] private AudioClip sfxDipukulSerangga;
@@ -72,6 +74,22 @@ public class AudioManager : MonoBehaviour
         if (sfxSource != null && sfxMukul != null)
         {
             sfxSource.PlayOneShot(sfxMukul);
+        }
+    }
+    
+    public void PlayMenang()
+    {
+        if (sfxSource != null && sfxMenang != null)
+        {
+            sfxSource.PlayOneShot(sfxMenang);
+        }
+    }
+
+    public void PlayKalah()
+    {
+        if (sfxSource != null && sfxKalah != null)
+        {
+            sfxSource.PlayOneShot(sfxKalah);
         }
     }
 

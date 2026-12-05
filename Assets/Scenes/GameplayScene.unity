@@ -296,6 +296,8 @@ MonoBehaviour:
   allowTanky: 1
   allowFlying: 0
   allowHuman: 0
+  spawnHumanAsFinalBoss: 0
+  maxSpawns: 0
   spawnInterval: 3
   isFirstSpawn: 0
 --- !u!4 &81621893
@@ -3903,6 +3905,8 @@ MonoBehaviour:
   bgmSource: {fileID: 960122842}
   sfxSource: {fileID: 960122841}
   bgmSceneIni: {fileID: 8300000, guid: 9dd6f12248ec38b4db35d8d9e0a54da4, type: 3}
+  sfxMenang: {fileID: 8300000, guid: 5c4e85e3ee1208447b35ff9476c3fc60, type: 3}
+  sfxKalah: {fileID: 8300000, guid: 9ecc4fa1749297e4f828bd977881cd63, type: 3}
   sfxKlikTombol: {fileID: 8300000, guid: 6b9a67bb9105f7c4e8bda99c8e7f7f5e, type: 3}
   sfxMenyiram: {fileID: 8300000, guid: 6a79af4631f97ad4397eb26f1380b0dd, type: 3}
   sfxDipukulSerangga: {fileID: 8300000, guid: 49727ea94537f524f87ce360eab07641, type: 3}

@@ -20,6 +20,11 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private bool allowFlying = false;
     [SerializeField] private bool allowHuman = false;
 
+    [SerializeField] private bool spawnHumanAsFinalBoss = false; // Scene 2 ajah
+    [SerializeField] private int maxSpawns = 0;                  // 0 = unlimited
+    private bool humanSpawned = false;
+    private int spawnCount = 0;
+
     private int[] flyingSpawnPointIndices = new int[] { 0, 3 };
 
     [SerializeField] private float spawnInterval = 2f;
@@ -31,6 +36,7 @@ public class EnemySpawner : MonoBehaviour
 
     private IEnumerator SpawnRoutine() {
         while (true) {
+            if (maxSpawns > 0 && spawnCount >= maxSpawns) yield break;
             if (GameManager.Instance.IsFinalWave()) 
                 yield return new WaitForSeconds(spawnInterval / 2);
             else
@@ -42,8 +48,6 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy() {
         if (enemyPrefab == null || enemyPrefab.Length == 0 || treeTarget == null || spawnPoints == null || spawnPoints.Length == 0) return;
-
-        if (isFirstSpawn) allowTanky = false; else allowTanky = true;
         
         EnemyType? chosenType = ChooseEnemyType();
         if (!chosenType.HasValue) return;
@@ -56,6 +60,11 @@ public class EnemySpawner : MonoBehaviour
         Vector3 spawnPosition = spawnPoints[spawnPointIndex].position;
         GameObject spawnedEnemy = Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
 
+        spawnCount++;
+
+        if (chosenType.Value == EnemyType.Human && spawnHumanAsFinalBoss)
+            humanSpawned = true;
+
         EnemyMovement movement = spawnedEnemy.GetComponent<EnemyMovement>();
         if (movement != null) {
             movement.SetTarget(treeTarget);
@@ -63,12 +72,21 @@ public class EnemySpawner : MonoBehaviour
     }
 
     private EnemyType? ChooseEnemyType() {
+        if (spawnHumanAsFinalBoss)
+        {
+            if (!humanSpawned && GameManager.Instance.IsFinalWave() && HasPrefab(EnemyType.Human))
+                return EnemyType.Human;
+
+            if (humanSpawned || GameManager.Instance.IsFinalWave())
+                return null; // pas bos muncul, mob lain ga spawn
+        }
+
         List<EnemyType> candidates = new List<EnemyType>();
 
         if (allowNormal && HasPrefab(EnemyType.Normal))
             candidates.Add(EnemyType.Normal);
 
-        if (allowTanky && HasPrefab(EnemyType.Tanky))
+        if (allowTanky && !isFirstSpawn && HasPrefab(EnemyType.Tanky))
             candidates.Add(EnemyType.Tanky);
 
         if (allowFlying && HasPrefab(EnemyType.Flying))
