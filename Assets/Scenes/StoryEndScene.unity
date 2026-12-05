@@ -442,7 +442,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 596599588}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1363118972}
+        m_TargetAssemblyTypeName: SceneChange, Assembly-CSharp
+        m_MethodName: Load
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: MainMenuScene
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &596599588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -805,7 +817,8 @@ MonoBehaviour:
   videoPlayer: {fileID: 2071427467}
   videoFileName: PlaceholderEnding.mp4
   sceneChange: {fileID: 1363118972}
-  sceneAsset: {fileID: 102900000, guid: 8c9cfa26abfee488c85f1582747f6a02, type: 3}
+  nextSceneName: 
+  isEnding: 1
   mainMenu: {fileID: 596599585}
 --- !u!328 &2071427467
 VideoPlayer:

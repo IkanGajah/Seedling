@@ -7,7 +7,8 @@ public class WebGLVideoPlayer : MonoBehaviour
     [SerializeField] private VideoPlayer videoPlayer;
     [SerializeField] private string videoFileName = "Tes2.mp4";
     [SerializeField] private SceneChange sceneChange;
-    [SerializeField] private SceneAsset sceneAsset;
+    [SerializeField] private string nextSceneName;
+    [SerializeField] private bool isEnding;
     [SerializeField] private GameObject mainMenu;
 
     private void OnEnable()
@@ -23,14 +24,13 @@ public class WebGLVideoPlayer : MonoBehaviour
 
     private void OnVideoEnded(VideoPlayer source)
     {
-        string sceneName = sceneAsset.name;
-        if(sceneName == "StoryEndScene")
+        if(isEnding)
         {
             mainMenu.SetActive(true);
             return;
         }
-        sceneChange.Load(sceneName);
-    }
+        sceneChange.Load(nextSceneName);
+    }   
 
     private void Awake()
     {

@@ -203,7 +203,9 @@ MonoBehaviour:
   videoPlayer: {fileID: 616432480}
   videoFileName: Tes2.mp4
   sceneChange: {fileID: 2054163152}
-  sceneAsset: {fileID: 102900000, guid: d93f3be0683e7e64e8c6e484757abea2, type: 3}
+  nextSceneName: GameplayScene
+  isEnding: 0
+  mainMenu: {fileID: 0}
 --- !u!1 &818220027
 GameObject:
   m_ObjectHideFlags: 0

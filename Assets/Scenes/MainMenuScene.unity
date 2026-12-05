@@ -2512,13 +2512,13 @@ MonoBehaviour:
       - m_Target: {fileID: 1118040361}
         m_TargetAssemblyTypeName: SceneChange, Assembly-CSharp
         m_MethodName: Load
-        m_Mode: 2
+        m_Mode: 5
         m_Arguments:
-          m_ObjectArgument: {fileID: 102900000, guid: 013a69040945fee4ab5abf31847adef1, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEditor.SceneAsset, UnityEditor.CoreModule
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: StoryFirstScene
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 1529883298}
@@ -2953,7 +2953,8 @@ MonoBehaviour:
   bgmSceneIni: {fileID: 8300000, guid: 9dd6f12248ec38b4db35d8d9e0a54da4, type: 3}
   sfxKlikTombol: {fileID: 8300000, guid: 6b9a67bb9105f7c4e8bda99c8e7f7f5e, type: 3}
   sfxMenyiram: {fileID: 8300000, guid: 6a79af4631f97ad4397eb26f1380b0dd, type: 3}
-  sfxMemukulSerangga: {fileID: 8300000, guid: 49727ea94537f524f87ce360eab07641, type: 3}
+  sfxDipukulSerangga: {fileID: 0}
+  sfxMukul: {fileID: 0}
 --- !u!1 &1560872357
 GameObject:
   m_ObjectHideFlags: 0

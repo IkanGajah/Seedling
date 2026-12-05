@@ -16,7 +16,8 @@ public class AudioManager : MonoBehaviour
 
     [SerializeField] private AudioClip sfxKlikTombol;
     [SerializeField] private AudioClip sfxMenyiram;
-    [SerializeField] private AudioClip sfxMemukulSerangga;
+    [SerializeField] private AudioClip sfxDipukulSerangga;
+    [SerializeField] private AudioClip sfxMukul;
 
     private void Awake()
     {
@@ -58,11 +59,19 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void PlayMemukul()
+    public void PlayDipukul()
     {
-        if (sfxSource != null && sfxMemukulSerangga != null)
+        if (sfxSource != null && sfxDipukulSerangga != null)
         {
-            sfxSource.PlayOneShot(sfxMemukulSerangga);
+            sfxSource.PlayOneShot(sfxDipukulSerangga);
+        }
+    }
+    
+    public void PlayMukul()
+    {
+        if (sfxSource != null && sfxMukul != null)
+        {
+            sfxSource.PlayOneShot(sfxMukul);
         }
     }
 

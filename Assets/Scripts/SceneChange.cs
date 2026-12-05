@@ -25,14 +25,6 @@ public class SceneChange : MonoBehaviour
         StartCoroutine(Loader(sceneName));
     }
 
-    #if UNITY_EDITOR
-    public void Load(SceneAsset sceneAsset)
-    {
-        Time.timeScale = 1f;
-        Load(sceneAsset.name);
-    }
-    #endif
-
     private IEnumerator Loader(string sceneName)
     {
         image.raycastTarget = true; 
