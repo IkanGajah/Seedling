@@ -9,9 +9,9 @@ using UnityEditor;
 public class SceneChange : MonoBehaviour
 {
     [SerializeField] private Image image;
-    private float fadeInDuration = 1.5f;   // clear -> black
-    private float blackHold = 0.375f;       // brief pause at full black
-    private float fadeOutDuration = 1.5f;  // black -> clear
+    private float fadeInDuration = 1.5f;   
+    private float blackHold = 0.375f;       
+    private float fadeOutDuration = 1.5f;  
 
     private void Start()
     {
@@ -26,7 +26,6 @@ public class SceneChange : MonoBehaviour
     }
 
     #if UNITY_EDITOR
-    // Kept so existing editor / button usage with a SceneAsset still works.
     public void Load(SceneAsset sceneAsset)
     {
         Time.timeScale = 1f;
@@ -36,7 +35,7 @@ public class SceneChange : MonoBehaviour
 
     private IEnumerator Loader(string sceneName)
     {
-        image.raycastTarget = true; // block extra clicks during transition
+        image.raycastTarget = true; 
         Color c = image.color;
         float startAlpha = c.a;
         float t = 0f;
@@ -62,9 +61,8 @@ public class SceneChange : MonoBehaviour
         c.a = 1f;
         image.color = c;
 
-        yield return null; // skip scene-load spike
+        yield return null; 
 
-        // Hold solid black briefly so the cut registers cleanly
         float hold = 0f;
         while (hold < blackHold)
         {

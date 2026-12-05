@@ -7,8 +7,6 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     public event EventHandler OnStateChanged;
-    public event EventHandler OnTimerChanged;
-
 
     [SerializeField] public GamePauseUI gamePauseUI;
     [SerializeField] public Seedling seedling;
@@ -27,7 +25,6 @@ public class GameManager : MonoBehaviour
     private bool isGamePaused = false;
     private bool isWin = false;
     private bool isLose = false;
-    private bool isSecondRound = false;
     private bool isFinalWave = false;
 
     private void Awake()

@@ -381,6 +381,7 @@ MonoBehaviour:
   stopDistance: 0.5
   damage: 10
   attackInterval: 1.5
+  spriteRenderer: {fileID: 8327306950231022448}
 --- !u!114 &7906534344529133694
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,17 +1,19 @@
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
+    private const string BgmVolumeKey = "BgmVolume";
+    private const string SfxVolumeKey = "SfxVolume";
+    public float BgmVolume => bgmSource != null ? bgmSource.volume : 1f;
+    public float SfxVolume => sfxSource != null ? sfxSource.volume : 1f;
 
-    [Header("Komponen Pemutar")]
     [SerializeField] private AudioSource bgmSource;
     [SerializeField] private AudioSource sfxSource;
 
-    [Header("Musik Latar (BGM)")]
     [SerializeField] private AudioClip bgmSceneIni;
 
-    [Header("Daftar Efek Suara (SFX)")]
     [SerializeField] private AudioClip sfxKlikTombol;
     [SerializeField] private AudioClip sfxMenyiram;
     [SerializeField] private AudioClip sfxMemukulSerangga;
@@ -19,11 +21,19 @@ public class AudioManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+
+        float bgmVolume = PlayerPrefs.GetFloat(BgmVolumeKey, 1f);
+        float sfxVolume = PlayerPrefs.GetFloat(SfxVolumeKey, 1f);
+
+        if (bgmSource != null)
+            bgmSource.volume = bgmVolume;
+
+        if (sfxSource != null)
+            sfxSource.volume = sfxVolume;
     }
 
     private void Start()
     {
-        // Otomatis memutar musik latar sesuai scene yang sedang dibuka
         if (bgmSource != null && bgmSceneIni != null)
         {
             bgmSource.clip = bgmSceneIni;
@@ -32,7 +42,6 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // Dipanggil lewat OnClick pada semua tombol UI (Menu, Settings, Pilih Alat)
     public void PlayKlik()
     {
         if (sfxSource != null && sfxKlikTombol != null)
@@ -41,7 +50,6 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // Dipanggil otomatis saat tanaman disiram
     public void PlayMenyiram()
     {
         if (sfxSource != null && sfxMenyiram != null)
@@ -50,12 +58,35 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // Dipanggil otomatis saat serangga dipukul
     public void PlayMemukul()
     {
         if (sfxSource != null && sfxMemukulSerangga != null)
         {
             sfxSource.PlayOneShot(sfxMemukulSerangga);
         }
+    }
+
+    public void VolumeChangeMusic(float value) 
+    {
+        bgmSource.volume = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(BgmVolumeKey, value);
+        PlayerPrefs.Save();
+    }
+    
+    public void VolumeChangeSFX(float value) 
+    { 
+        sfxSource.volume = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(SfxVolumeKey, value);
+        PlayerPrefs.Save();
+    }
+
+    public int GetVolumeSFX()
+    {
+        return (int)(sfxSource.volume * 100);
+    }
+    
+    public int GetVolumeMusic()
+    {
+        return (int)(bgmSource.volume * 100);
     }
 }

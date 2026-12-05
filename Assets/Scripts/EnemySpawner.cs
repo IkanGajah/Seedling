@@ -1,13 +1,29 @@
-using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour 
 {
+    private enum EnemyType {
+        Normal = 0,
+        Tanky = 1,
+        Flying = 2,
+        Human = 3
+    }
+
     [SerializeField] private GameObject[] enemyPrefab;
     [SerializeField] private Transform treeTarget; 
     [SerializeField] private Transform[] spawnPoints;
 
-    [SerializeField]private float spawnInterval = 2f;
+    [SerializeField] private bool allowNormal = true;
+    [SerializeField] private bool allowTanky = true;
+    [SerializeField] private bool allowFlying = false;
+    [SerializeField] private bool allowHuman = false;
+
+    private int[] flyingSpawnPointIndices = new int[] { 0, 3 };
+
+    [SerializeField] private float spawnInterval = 2f;
+    [SerializeField] private bool isFirstSpawn = true;
 
     private void Start() {
         StartCoroutine(SpawnRoutine());
@@ -20,29 +36,92 @@ public class EnemySpawner : MonoBehaviour
             else
                 yield return new WaitForSeconds(spawnInterval);
             SpawnEnemy();
+            isFirstSpawn = false;
         }
     }
 
     private void SpawnEnemy() {
-        if (enemyPrefab == null || treeTarget == null) return;
+        if (enemyPrefab == null || enemyPrefab.Length == 0 || treeTarget == null || spawnPoints == null || spawnPoints.Length == 0) return;
 
-        int randomSpawnPoint = Random.Range(0, spawnPoints.Length);
-        Vector3 spawnPosition = spawnPoints[randomSpawnPoint].position;
-        GameObject spawnedEnemy;
+        if (isFirstSpawn) allowTanky = false; else allowTanky = true;
+        
+        EnemyType? chosenType = ChooseEnemyType();
+        if (!chosenType.HasValue) return;
 
-        if (randomSpawnPoint == 0 || randomSpawnPoint == 3)
-        {
-            spawnedEnemy = Instantiate(enemyPrefab[2], spawnPosition, Quaternion.identity);
-        }
-        else
-        {
-            int randomEnemy = Random.Range(0, enemyPrefab.Length - 1);
-            spawnedEnemy = Instantiate(enemyPrefab[randomEnemy], spawnPosition, Quaternion.identity);
-        }
+        if (!TryGetPrefab(chosenType.Value, out GameObject prefabToSpawn)) return;
+
+        int spawnPointIndex = GetRandomSpawnPointIndex(chosenType.Value);
+        if (spawnPointIndex == -1) return;
+
+        Vector3 spawnPosition = spawnPoints[spawnPointIndex].position;
+        GameObject spawnedEnemy = Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
 
         EnemyMovement movement = spawnedEnemy.GetComponent<EnemyMovement>();
         if (movement != null) {
             movement.SetTarget(treeTarget);
         }
+    }
+
+    private EnemyType? ChooseEnemyType() {
+        List<EnemyType> candidates = new List<EnemyType>();
+
+        if (allowNormal && HasPrefab(EnemyType.Normal))
+            candidates.Add(EnemyType.Normal);
+
+        if (allowTanky && HasPrefab(EnemyType.Tanky))
+            candidates.Add(EnemyType.Tanky);
+
+        if (allowFlying && HasPrefab(EnemyType.Flying))
+            candidates.Add(EnemyType.Flying);
+        
+        if (allowHuman && HasPrefab(EnemyType.Human))
+            candidates.Add(EnemyType.Human);
+
+        if (candidates.Count == 0) return null;
+
+        return candidates[Random.Range(0, candidates.Count)];
+    }
+
+    private int GetRandomSpawnPointIndex(EnemyType type) {
+        List<int> validIndices = new List<int>();
+
+        for (int i = 0; i < spawnPoints.Length; i++) {
+            bool isFlyingPoint = IsFlyingSpawnPoint(i);
+
+            if (type == EnemyType.Flying) {
+                if (isFlyingPoint) validIndices.Add(i);
+            } else {
+                if (!isFlyingPoint) validIndices.Add(i);
+            }
+        }
+
+        if (validIndices.Count == 0) return -1;
+
+        return validIndices[Random.Range(0, validIndices.Count)];
+    }
+
+    private bool IsFlyingSpawnPoint(int spawnPointIndex) {
+        if (flyingSpawnPointIndices == null) return false;
+
+        for (int i = 0; i < flyingSpawnPointIndices.Length; i++) {
+            if (flyingSpawnPointIndices[i] == spawnPointIndex) return true;
+        }
+
+        return false;
+    }
+
+    private bool HasPrefab(EnemyType type) {
+        int index = (int)type;
+        return enemyPrefab != null && index < enemyPrefab.Length && enemyPrefab[index] != null;
+    }
+
+    private bool TryGetPrefab(EnemyType type, out GameObject prefab) {
+        if (HasPrefab(type)) {
+            prefab = enemyPrefab[(int)type];
+            return true;
+        }
+
+        prefab = null;
+        return false;
     }
 }

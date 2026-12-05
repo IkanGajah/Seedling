@@ -6,6 +6,7 @@ public class EnemyMovement : MonoBehaviour {
     [SerializeField] private float stopDistance = 0.5f;
     [SerializeField] private float damage = 10f;
     [SerializeField] private float attackInterval = 1.5f;
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     
     private Transform targetTransform;
@@ -13,9 +14,18 @@ public class EnemyMovement : MonoBehaviour {
     private bool firstArrive = true;
     private float attackTimer = 0f;
 
-    // Dipanggil oleh Spawner saat musuh di-instantiate
     public void SetTarget(Transform target) {
         targetTransform = target;
+        if (spriteRenderer != null && target != null)
+        {
+            float dx = target.position.x - transform.position.x;
+            if (Mathf.Abs(dx) > 0.01f) spriteRenderer.flipX = dx < 0f;
+        }
+    }
+
+    private void Awake()
+    {
+        if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
     private void Update() {
@@ -40,12 +50,11 @@ public class EnemyMovement : MonoBehaviour {
                 moveSpeed * Time.deltaTime
             );
 
-            // Orientasi Sprite (Flip)
-            //Vector3 direction = targetTransform.position - transform.position;
-            //if (direction.x != 0) {
-            //    float scaleX = Mathf.Sign(direction.x);
-            //    transform.localScale = new Vector3(scaleX, 1, 1);
-            //}
+            Vector3 direction = treePos - transform.position;
+            if (Mathf.Abs(direction.x) > 0.01f)
+            {
+                spriteRenderer.flipX = direction.x < 0f;
+            }
         } else {
             isAttacking = true;
         }
