@@ -22,6 +22,8 @@ public class EnemySpawner : MonoBehaviour
 
     [SerializeField] private bool spawnHumanAsFinalBoss = false; // Scene 2 ajah
     [SerializeField] private int maxSpawns = 0;                  // 0 = unlimited
+    [SerializeField] private bool winWhenHumansAreDefeated = false;
+    private int aliveHumans = 0;
     private bool humanSpawned = false;
     private int spawnCount = 0;
 
@@ -65,10 +67,28 @@ public class EnemySpawner : MonoBehaviour
         if (chosenType.Value == EnemyType.Human && spawnHumanAsFinalBoss)
             humanSpawned = true;
 
+        if (chosenType.Value == EnemyType.Human)
+        {
+            aliveHumans++;
+            EnemyHealth health = spawnedEnemy.GetComponent<EnemyHealth>();
+            if (health != null) health.OnEnemyDied += Health_OnEnemyDied;
+        }
+
         EnemyMovement movement = spawnedEnemy.GetComponent<EnemyMovement>();
         if (movement != null) {
             movement.SetTarget(treeTarget);
         }
+    }
+
+    private void Health_OnEnemyDied(object sender, System.EventArgs e)
+    {
+        EnemyHealth health = (EnemyHealth)sender;
+        health.OnEnemyDied -= Health_OnEnemyDied;
+        aliveHumans--;
+
+        if (!winWhenHumansAreDefeated || aliveHumans > 0) return;
+        if (maxSpawns > 0 && spawnCount < maxSpawns) return;
+        GameManager.Instance.Win();
     }
 
     private EnemyType? ChooseEnemyType() {

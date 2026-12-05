@@ -16,6 +16,7 @@ public class GamePauseUI : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.Instance.IsGameOver()) return;
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (isShowed)
@@ -23,8 +24,6 @@ public class GamePauseUI : MonoBehaviour
             else
                 Show();
         }
-
-        if (GameManager.Instance.IsGameOver()) return;
     }
 
     public void Show()

@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
         GameOver,
     }
 
+    [SerializeField] private bool timerEndsRound = true;
     private State state;
     private float waitingToStartTimer = 2f;
     private float gamePlayingTimer = 80f;
@@ -76,7 +77,8 @@ public class GameManager : MonoBehaviour
             case State.GamePlaying:
                 gamePlayingTimer -= Time.deltaTime;
                 if (gamePlayingTimer <= 0f) {
-                    isWin = true;
+                    if (timerEndsRound) isWin = true;
+                    else isLose = true;     
                     SetState(State.GameOver);
                 }
 
@@ -95,6 +97,12 @@ public class GameManager : MonoBehaviour
                 OnStateChanged?.Invoke(this, EventArgs.Empty);
                 break;
         }
+    }
+    public void Win()
+    {
+        if (state != State.GamePlaying) return;
+        isWin = true;
+        SetState(State.GameOver);
     }
 
     public bool IsGamePlaying()
