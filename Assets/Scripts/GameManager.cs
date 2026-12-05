@@ -1,6 +1,7 @@
 using System;
 using System.Data.SqlTypes;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -78,7 +79,8 @@ public class GameManager : MonoBehaviour
                 gamePlayingTimer -= Time.deltaTime;
                 if (gamePlayingTimer <= 0f) {
                     if (timerEndsRound) isWin = true;
-                    else isLose = true;     
+                    else isLose = true;
+                    GameProgress.CompleteStage(SceneManager.GetActiveScene().name);
                     SetState(State.GameOver);
                 }
 
@@ -87,9 +89,6 @@ public class GameManager : MonoBehaviour
                     Debug.Log("FINAL WAVE");
                     isFinalWave = true;
                 }
-                
-
-
                 break;
 
             case State.GameOver:
