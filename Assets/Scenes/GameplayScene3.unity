@@ -298,6 +298,7 @@ MonoBehaviour:
   allowHuman: 1
   spawnHumanAsFinalBoss: 0
   maxSpawns: 6
+  winWhenHumansAreDefeated: 1
   spawnInterval: 6
   isFirstSpawn: 1
 --- !u!4 &81621893
@@ -8343,6 +8344,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gamePauseUI: {fileID: 1097637811}
   seedling: {fileID: 1908497972}
+  timerEndsRound: 1
 --- !u!4 &2132684420
 Transform:
   m_ObjectHideFlags: 0
@@ -13209,11 +13211,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4832289557486265036, guid: dc49dfa80d83917468abf19d15ffdede, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3.2972798
+      value: 3.29
       objectReference: {fileID: 0}
     - target: {fileID: 4832289557486265036, guid: dc49dfa80d83917468abf19d15ffdede, type: 3}
       propertyPath: m_LocalScale.y
-      value: 3.5296762
+      value: 3.52
       objectReference: {fileID: 0}
     - target: {fileID: 4832289557486265036, guid: dc49dfa80d83917468abf19d15ffdede, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13221,7 +13223,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4832289557486265036, guid: dc49dfa80d83917468abf19d15ffdede, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.63
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4832289557486265036, guid: dc49dfa80d83917468abf19d15ffdede, type: 3}
       propertyPath: m_LocalPosition.z

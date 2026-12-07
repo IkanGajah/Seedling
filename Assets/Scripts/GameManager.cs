@@ -22,8 +22,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private bool timerEndsRound = true;
     private State state;
     private float waitingToStartTimer = 2f;
-    private float gamePlayingTimer = 80f;
-    private float gamePlayingTimerMax = 80f;
+    private float gamePlayingTimer = 60f;
+    private float gamePlayingTimerMax = 60f;
     private bool isGamePaused = false;
     private bool isWin = false;
     private bool isLose = false;
@@ -78,13 +78,19 @@ public class GameManager : MonoBehaviour
             case State.GamePlaying:
                 gamePlayingTimer -= Time.deltaTime;
                 if (gamePlayingTimer <= 0f) {
-                    if (timerEndsRound) isWin = true;
-                    else isLose = true;
-                    GameProgress.CompleteStage(SceneManager.GetActiveScene().name);
+                    if (timerEndsRound)
+                    {
+                        isWin = true;
+                        GameProgress.CompleteStage(SceneManager.GetActiveScene().name);
+                    }
+                    else
+                    {
+                        isLose = true;
+                    }
                     SetState(State.GameOver);
                 }
 
-                if (gamePlayingTimer <= 30f)
+                if (!isFinalWave && gamePlayingTimer <= 30f)
                 {
                     Debug.Log("FINAL WAVE");
                     isFinalWave = true;
@@ -101,6 +107,7 @@ public class GameManager : MonoBehaviour
     {
         if (state != State.GamePlaying) return;
         isWin = true;
+        GameProgress.CompleteStage(SceneManager.GetActiveScene().name);
         SetState(State.GameOver);
     }
 
