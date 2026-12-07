@@ -43,6 +43,7 @@ public class EnemySpawner : MonoBehaviour
                 yield return new WaitForSeconds(spawnInterval / 2);
             else
                 yield return new WaitForSeconds(spawnInterval);
+            while (TutorialManager.HoldEnemySpawns) yield return null;
             SpawnEnemy();
             isFirstSpawn = false;
         }
@@ -67,11 +68,14 @@ public class EnemySpawner : MonoBehaviour
         if (chosenType.Value == EnemyType.Human && spawnHumanAsFinalBoss)
             humanSpawned = true;
 
-        if (chosenType.Value == EnemyType.Human)
+        if (chosenType.Value == EnemyType.Human)    
         {
             aliveHumans++;
-            EnemyHealth health = spawnedEnemy.GetComponent<EnemyHealth>();
-            if (health != null) health.OnEnemyDied += Health_OnEnemyDied;
+            EnemyHealth health = spawnedEnemy.GetComponentInChildren<EnemyHealth>();
+            if (health != null)
+                health.OnEnemyDied += Health_OnEnemyDied;
+            else
+                Debug.LogWarning("EnemySpawner: the Human prefab has no EnemyHealth, so its death can't end the game.", spawnedEnemy);
         }
 
         EnemyMovement movement = spawnedEnemy.GetComponent<EnemyMovement>();
@@ -86,8 +90,8 @@ public class EnemySpawner : MonoBehaviour
         health.OnEnemyDied -= Health_OnEnemyDied;
         aliveHumans--;
 
-        if (!winWhenHumansAreDefeated || aliveHumans > 0) return;
-        if (maxSpawns > 0 && spawnCount < maxSpawns) return;
+        bool spawnsFinished = spawnHumanAsFinalBoss || maxSpawns <= 0 || spawnCount >= maxSpawns;
+        if (!winWhenHumansAreDefeated || aliveHumans > 0 || !spawnsFinished) return;
         GameManager.Instance.Win();
     }
 
@@ -150,7 +154,7 @@ public class EnemySpawner : MonoBehaviour
 
     private bool HasPrefab(EnemyType type) {
         int index = (int)type;
-        return enemyPrefab != null && index < enemyPrefab.Length && enemyPrefab[index] != null;
+        return enemyPrefab != null && index < enemyPrefab.Length && enemyPrefab[index] != null; 
     }
 
     private bool TryGetPrefab(EnemyType type, out GameObject prefab) {

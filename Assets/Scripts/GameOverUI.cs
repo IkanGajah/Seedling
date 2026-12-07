@@ -1,10 +1,12 @@
 using TMPro;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class GameOverUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI titleText;
     [SerializeField] private GameObject nextButton;
+    private bool isPlayed = false;
     private void Start()
     {
         GameManager.Instance.OnStateChanged += Instance_OnStateChanged;
@@ -14,8 +16,9 @@ public class GameOverUI : MonoBehaviour
 
     private void Instance_OnStateChanged(object sender, System.EventArgs e)
     {
-        if (GameManager.Instance.IsGameOver() && GameManager.Instance.IsGameLose())
+        if (GameManager.Instance.IsGameOver() && GameManager.Instance.IsGameLose() && !isPlayed)
         {
+            isPlayed = true;
             if (AudioManager.Instance != null)
             {
                 AudioManager.Instance.PlayKalah();
@@ -23,8 +26,9 @@ public class GameOverUI : MonoBehaviour
             titleText.text = "YOU LOSE!";
             Show();
         }
-        else if (GameManager.Instance.IsGameOver() && GameManager.Instance.IsGameWin())
+        else if (GameManager.Instance.IsGameOver() && GameManager.Instance.IsGameWin() && !isPlayed)
         {
+            isPlayed = true;
             if (AudioManager.Instance != null)
             {
                 AudioManager.Instance.PlayMenang();
@@ -33,6 +37,8 @@ public class GameOverUI : MonoBehaviour
             titleText.text = "YOU WIN!";
             Show();
         }
+        else if (GameManager.Instance.IsGameOver() && GameManager.Instance.IsGameWin() || GameManager.Instance.IsGameOver() && GameManager.Instance.IsGameLose())
+            Show();
         else
             Hide();
     }

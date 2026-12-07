@@ -298,6 +298,7 @@ MonoBehaviour:
   allowHuman: 0
   spawnHumanAsFinalBoss: 1
   maxSpawns: 0
+  winWhenHumansAreDefeated: 1
   spawnInterval: 2
   isFirstSpawn: 0
 --- !u!4 &81621893
@@ -8343,6 +8344,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gamePauseUI: {fileID: 1097637811}
   seedling: {fileID: 1908497972}
+  timerEndsRound: 1
 --- !u!4 &2132684420
 Transform:
   m_ObjectHideFlags: 0
