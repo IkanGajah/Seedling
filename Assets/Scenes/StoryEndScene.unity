@@ -815,11 +815,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   videoPlayer: {fileID: 2071427467}
-  videoFileName: PlaceholderEnding.mp4
+  videoFileName: scene2.mp4
   sceneChange: {fileID: 1363118972}
   nextSceneName: 
   isEnding: 1
   mainMenu: {fileID: 596599585}
+  skipLabel: SKIP
+  skipButtonSize: {x: 180, y: 64}
+  skipButtonMargin: {x: 40, y: 40}
 --- !u!328 &2071427467
 VideoPlayer:
   m_ObjectHideFlags: 0

@@ -201,11 +201,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   videoPlayer: {fileID: 616432480}
-  videoFileName: Tes2.mp4
+  videoFileName: scene1.mp4
   sceneChange: {fileID: 2054163152}
   nextSceneName: GameplayScene
   isEnding: 0
   mainMenu: {fileID: 0}
+  skipLabel: SKIP
+  skipButtonSize: {x: 180, y: 64}
+  skipButtonMargin: {x: 40, y: 40}
 --- !u!1 &818220027
 GameObject:
   m_ObjectHideFlags: 0
